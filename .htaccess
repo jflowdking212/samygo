@@ -1,7 +1,11 @@
 DirectoryIndex disabled
 RewriteEngine On
+
+# Block direct HTTP access to Git metadata and environment files
+RewriteRule (^|/)\.git - [F,L]
+RewriteRule (^|/)\.env - [F,L]
+
 RewriteRule ^$ http://127.0.0.1:3000/ [P,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ http://127.0.0.1:3000/$1 [P,L]
-
